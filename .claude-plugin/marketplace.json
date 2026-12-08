@@ -1,7 +1,7 @@
 {
   "name": "tariffpilot-skills",
   "description": "Official TariffPilot plugins for customs tariff classification and export control classification with AI assistants, through the TariffPilot Manager MCP server. The proposals are written by AI models run by TariffPilot GmbH (own servers in Germany and EU AI providers), not by your AI assistant.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "owner": {
     "name": "TariffPilot GmbH",
     "url": "https://tariffpilot.com"
@@ -12,7 +12,7 @@
       "displayName": "TariffPilot",
       "source": "./plugins/tariffpilot",
       "description": "Create customs tariff proposals and export control classification proposals (dual-use, military goods) in natural language, through the TariffPilot Manager MCP server. The proposals are written by AI models run by TariffPilot GmbH (own servers in Germany and EU AI providers), not by your AI assistant.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "category": "productivity",
       "author": {
         "name": "TariffPilot GmbH",
