@@ -2,7 +2,7 @@
   "name": "tariffpilot",
   "displayName": "TariffPilot",
   "description": "Create customs tariff proposals and export control classification proposals (dual-use, military goods) through the TariffPilot Manager MCP server. The proposals are written by AI models run by TariffPilot GmbH (own servers in Germany and EU AI providers), not by your AI assistant.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": {
     "name": "TariffPilot GmbH",
     "url": "https://tariffpilot.com"

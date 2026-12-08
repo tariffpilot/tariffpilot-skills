@@ -10,7 +10,7 @@ A classification proposal is not answered by one tool call. TariffPilot processe
 
 ## Tools
 
-All tools belong to the TariffPilot Manager MCP server (`https://app-cloud.tariffpilot.com/mcp`). Every tool except `list_tenants` takes `tenant_id`; a JSON request body goes into the argument `body`.
+All tools belong to the TariffPilot Manager MCP server (`https://cloud.tariffpilot.com/mcp`). Every tool except `list_tenants` takes `tenant_id`; a JSON request body goes into the argument `body`.
 
 1. `list_tenants`: the tenants the login can reach, with the user's roles.
 2. `classification_proposals_post(tenant_id, body)`: creates the proposal and returns it with its `id`. It does **not** start processing.

@@ -35,7 +35,7 @@ Open the plugin browser in the Claude desktop app, add the marketplace `tariffpi
 
 ### Other agents
 
-Any [Agent Skills](https://agentskills.io)–compatible agent can use these skills. Copy the skill folders from `plugins/*/skills/` into your agent's skills directory and add the TariffPilot Manager MCP server `https://app-cloud.tariffpilot.com/mcp`.
+Any [Agent Skills](https://agentskills.io)–compatible agent can use these skills. Copy the skill folders from `plugins/*/skills/` into your agent's skills directory and add the TariffPilot Manager MCP server `https://cloud.tariffpilot.com/mcp`.
 
 ## Requirements
 

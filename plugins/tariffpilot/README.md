@@ -31,7 +31,7 @@ A TariffPilot proposal is processed in several steps of up to several minutes ea
 1. A [TariffPilot](https://www.tariffpilot.com) account. TariffPilot Headless is available in all plans.
 2. An Agent Skills–compatible AI assistant, e.g. [Claude Code](https://code.claude.com) or Claude.
 
-The MCP server is preconfigured in this plugin at `https://app-cloud.tariffpilot.com/mcp`. You sign in once with your TariffPilot account, no API key needed. See the [TariffPilot Headless guide](https://docs.tariffpilot.com/en/guides/headless/).
+The MCP server is preconfigured in this plugin at `https://cloud.tariffpilot.com/mcp`. You sign in once with your TariffPilot account, no API key needed. See the [TariffPilot Headless guide](https://docs.tariffpilot.com/en/guides/headless/).
 
 ## License
 
