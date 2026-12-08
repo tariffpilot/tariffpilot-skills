@@ -4,6 +4,10 @@ Create customs tariff proposals and export control classification proposals (dua
 
 Part of [TariffPilot Skills](https://github.com/tariffpilot/tariffpilot-skills), the official collection of Agent Skills and Claude Code plugins for [TariffPilot](https://www.tariffpilot.com).
 
+## How the answer is generated
+
+Your AI assistant passes your goods description to the TariffPilot Manager MCP server. The proposal, including its reasoning, is written there by other AI models, not by your AI assistant. These models are run by **TariffPilot GmbH**, Germany: open-weight models on TariffPilot's own GPU servers in Münster, Germany, and models hosted for TariffPilot in the EU by Microsoft Azure OpenAI, T-Systems and Scaleway. Your AI assistant then explains the result. Current list: [TariffPilot AI providers](https://www.tariffpilot.com/en/trust-center/ai-providers/).
+
 ## Skills
 
 | Skill | What it does |
