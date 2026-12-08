@@ -10,6 +10,10 @@
 2. **Check goods for export control**: check goods, software and technology for military goods, EU dual-use and the German national list, including applicable general licences.
 3. **Work reliably**: the skills keep a proposal running until it is finished, never create duplicates, and report data quality and missing information honestly.
 
+## How the answer is generated
+
+Your AI assistant passes your goods description to the TariffPilot Manager MCP server. The proposal, including its reasoning, is written there by other AI models, not by your AI assistant. These models are run by **TariffPilot GmbH**, Germany: open-weight models on TariffPilot's own GPU servers in Münster, Germany, and models hosted for TariffPilot in the EU by Microsoft Azure OpenAI, T-Systems and Scaleway. Your AI assistant then explains the result. Current list: [TariffPilot AI providers](https://www.tariffpilot.com/en/trust-center/ai-providers/).
+
 ## Skills in this repository
 
 | Plugin | What it does |
