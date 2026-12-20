@@ -19,19 +19,12 @@ Your AI assistant passes your goods description to the TariffPilot Manager MCP s
 
 A TariffPilot proposal is processed in several steps of up to several minutes each, and it pauses after some steps until it is started again. Without guidance, an AI assistant creates the proposal and stops, and the proposal stays unfinished. The skills teach the assistant the run loop: start, wait, check the state, start again until the proposal is finished, and never create a duplicate to retry.
 
-## Installation
-
-```bash
-/plugin marketplace add tariffpilot/tariffpilot-skills
-/plugin install tariffpilot@tariffpilot-skills
-```
-
 ## Requirements
 
 1. A [TariffPilot](https://www.tariffpilot.com) account. TariffPilot Headless is available in all plans.
 2. An Agent Skills–compatible AI assistant, e.g. [Claude Code](https://code.claude.com) or Claude.
 
-The MCP server is preconfigured in this plugin at `https://cloud.tariffpilot.com/mcp`. You sign in once with your TariffPilot account, no API key needed. See the [TariffPilot Headless guide](https://docs.tariffpilot.com/en/guides/headless/).
+The TariffPilot Manager MCP server is preconfigured in this plugin. You sign in once with your TariffPilot account. See the [TariffPilot Headless guide](https://docs.tariffpilot.com/en/guides/headless/).
 
 ## License
 

@@ -10,7 +10,7 @@ A classification proposal is not answered by one tool call. TariffPilot processe
 
 ## Tools
 
-All tools belong to the TariffPilot Manager MCP server (`https://cloud.tariffpilot.com/mcp`). Every tool except `list_tenants` takes `tenant_id`; a JSON request body goes into the argument `body`.
+All tools belong to the TariffPilot Manager MCP server. Every tool except `list_tenants` takes `tenant_id`; a JSON request body goes into the argument `body`.
 
 1. `list_tenants`: the tenants the login can reach, with the user's roles.
 2. `classification_proposals_post(tenant_id, body)`: creates the proposal and returns it with its `id`. It does **not** start processing.
@@ -45,7 +45,7 @@ Build `body` for `classification_proposals_post` from the user's request:
 | `reference_id` | no | The user's article or material number, if given. |
 | `url` | no | A product page or data sheet URL, if the user gave one. |
 | `search_web` | no | `true` only if the user asks to research the product on the web. |
-| `source_customs_tariff_proposal_id` | no | Only when the user wants to check goods of an existing customs tariff proposal of the EU tariff (`de`); its files are copied and both are linked. |
+| `source_customs_tariff_proposal_id` | no | Only when the user wants to check goods of an existing customs tariff proposal of the EU tariff (`de`); its files are copied and both reference each other. |
 
 Leave out all other fields (`model`, `dual_use_code`, `files`, `url_content`, `vendor_id`) unless the user explicitly provides them. If the description lacks the technical parameters that decide export control (e.g. "a camera" without resolution or frame rate), ask one short question before creating the proposal, because a proposal consumes plan volume.
 
@@ -83,7 +83,7 @@ The finished proposal can be large because of `result`. Read only the fields you
 4. `agg_result`: the general licences (AGG) check, with the BAFA status it was checked against. Mention applicable general licences when present.
 5. `result`: the reasoning per stage. Summarise the reasoning of each list in a few sentences, in the user's language.
 6. `product.summary*`: the product analysis, only if the user asks how TariffPilot understood the goods.
-7. Link the proposal: `https://cloud.tariffpilot.com/classification_proposals/<id>`.
+7. Name the proposal's `id` and tell the user to open it in the TariffPilot Manager under Classification proposals.
 
 Close with one sentence that this is an AI-generated proposal for the user's own review, not a binding decision of the licensing authority (BAFA).
 
@@ -104,4 +104,4 @@ Close with one sentence that this is an AI-generated proposal for the user's own
 
 ## Follow-up
 
-If the user also wants the customs tariff code for the same goods, use the skill `tariffpilot-customs-tariff-proposal` and pass `source_classification_proposal_id` = this proposal's `id`, so the files are copied and both proposals are linked.
+If the user also wants the customs tariff code for the same goods, use the skill `tariffpilot-customs-tariff-proposal` and pass `source_classification_proposal_id` = this proposal's `id`, so the files are copied and both proposals reference each other.
