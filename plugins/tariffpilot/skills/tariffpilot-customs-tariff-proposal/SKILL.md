@@ -10,7 +10,7 @@ A customs tariff proposal is not answered by one tool call. TariffPilot processe
 
 ## Tools
 
-All tools belong to the TariffPilot Manager MCP server (`https://cloud.tariffpilot.com/mcp`). Every tool except `list_tenants` takes `tenant_id`; a JSON request body goes into the argument `body`.
+All tools belong to the TariffPilot Manager MCP server. Every tool except `list_tenants` takes `tenant_id`; a JSON request body goes into the argument `body`.
 
 1. `list_tenants`: the tenants the login can reach, with the user's roles.
 2. `customs_tariff_proposals_post(tenant_id, body)`: creates the proposal and returns it with its `id`. It does **not** start processing.
@@ -42,7 +42,7 @@ Build `body` for `customs_tariff_proposals_post` from the user's request:
 | `reference_id` | no | The user's article or material number, if given. |
 | `url` | no | A product page URL, if the user gave one. |
 | `search_web` | no | `true` only if the user asks to research the product on the web. |
-| `source_classification_proposal_id` | no | Only when the user wants to tariff goods of an existing classification proposal; its files are copied and both are linked. |
+| `source_classification_proposal_id` | no | Only when the user wants to tariff goods of an existing classification proposal; its files are copied and both reference each other. |
 
 Leave out all other fields (`model`, `gr2a`, `gr3b*`, `general_use`, `files`, `url_content`, `vendor_id`) unless the user explicitly provides them. If the description is too thin to classify (e.g. "a part"), ask one short question for the missing properties before creating the proposal, because a proposal consumes plan volume.
 
@@ -81,7 +81,7 @@ The finished proposal is large (often more than 50 KB), mostly because of `btis`
 4. `data_quality` (or the value noted at `code_done` if it is empty now; if both are empty, do not state one): `high`, `medium` or `low`. For `medium` or `low`, say plainly that information was missing and which properties would make the result more reliable.
 5. `result.steps[]`: the reasoning per step, with `state_from`, `state_to` and `text_en` / `text_de` (Markdown). Summarise the step `product_done` → `code_done` (headings and positions considered, general interpretative rules applied) and, if present, the BTI step `code_done` → `bti_done`. Answer in the user's language and use the matching `text_*`.
 6. Hints worth mentioning when non-empty: `dual_use_rows` (possible dual-use relevance), `cbam`, `eudr`, `hs_revision_changes` / `hs_revision_deleted`, `validity`.
-7. Link the proposal: `https://cloud.tariffpilot.com/customs_tariff_proposals/<id>`.
+7. Name the proposal's `id` and tell the user to open it in the TariffPilot Manager under Customs tariff proposals.
 
 Close with one sentence that this is an AI-generated proposal for the user's own review, not a binding tariff information (BTI).
 
@@ -102,4 +102,4 @@ Close with one sentence that this is an AI-generated proposal for the user's own
 
 ## Follow-up
 
-If the user also wants an export control check (dual-use, military goods) for the same goods, use the skill `tariffpilot-classification-proposal` and pass `source_customs_tariff_proposal_id` = this proposal's `id` (only for `tariff_system` `de`), so the files are copied and both proposals are linked.
+If the user also wants an export control check (dual-use, military goods) for the same goods, use the skill `tariffpilot-classification-proposal` and pass `source_customs_tariff_proposal_id` = this proposal's `id` (only for `tariff_system` `de`), so the files are copied and both proposals reference each other.

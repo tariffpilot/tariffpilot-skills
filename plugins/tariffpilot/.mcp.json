@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "tariffpilot-manager": {
-      "type": "http",
-      "url": "https://cloud.tariffpilot.com/mcp"
-    }
-  }
-}
