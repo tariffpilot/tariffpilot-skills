@@ -91,8 +91,10 @@ Close with one sentence that this is an AI-generated proposal for the user's own
 ## Continue or read an existing proposal
 
 1. Find it with `classification_proposals_get(tenant_id, search)` or take the `id` the user gave.
-2. Read it with `classification_proposal_get`. If `state` is not `end` and `animation_at` is empty, it is paused: continue it with the run loop from step 2. If `animation_at` is set (epoch milliseconds, recent), it is running right now: poll as in rule 3.
-3. If `state` is `end`, present it as in section 4.
+2. Read it with `classification_proposal_get`. If `state` is not `end`, it is paused when `animation_at` is empty, and running right now when `animation_at` is set (epoch milliseconds, recent).
+3. If the user only wants to read, summarise or check it, do not start it: present what is there as in section 4, name the state and what is still missing, and offer to continue. Do not poll either.
+4. If the user wants it continued or finished: continue a paused proposal with the run loop from step 2, and poll a running one as in rule 3.
+5. If `state` is `end`, present it as in section 4.
 
 
 ## Errors
